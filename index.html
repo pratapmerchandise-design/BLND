@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLND — India's First Dual-Sided Makeup Brush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=Nunito:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+/* ── RESET & VARIABLES ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep:       #0D0703;
+  --bg-dark:       #130904;
+  --bg-mid:        #1C0E07;
+  --bg-panel:      #231209;
+  --brown-rich:    #5C2D0E;
+  --brown-warm:    #8C4A20;
+  --brown-light:   #C07848;
+  --brown-glow:    #D4906A;
+  --blush:         #D4896A;
+  --blush-light:   #E8B4A0;
+  --blush-pale:    #F5DDD5;
+  --gold-deep:     #7A5518;
+  --gold:          #C4973B;
+  --gold-mid:      #D4AB55;
+  --gold-light:    #E8C882;
+  --gold-pale:     #F2DFA8;
+  --cream-bg:      #F9F3EE;
+  --cream-warm:    #F0E6D8;
+  --cream-card:    #F6EDE3;
+  --cream-text:    #3A2010;
+  --cream-muted:   #9C7060;
+  --text-cream:    #FAF4EC;
+  --text-warm:     #DEC89A;
+  --text-muted:    #8B6A4A;
+  --text-dim:      #5A3E28;
+  --border-gold:   rgba(196,151,59,0.2);
+  --border-blush:  rgba(212,137,106,0.2);
+  --border-faint:  rgba(196,151,59,0.1);
+
+  --font-display:  'Italiana', serif;
+  --font-serif:    'Fraunces', serif;
+  --font-body:     'Nunito', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-cream);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  position: fixed; width: 7px; height: 7px;
+  background: var(--blush); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width .25s, height .25s;
+}
+.cursor-ring {
+  position: fixed; width: 30px; height: 30px;
+  border: 1px solid rgba(212,137,106,.5); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width .3s, height .3s, opacity .3s;
+}
+@media (pointer: coarse) { .cursor, .cursor-ring { display: none; } body { cursor: auto; } }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.8% 5%;
+  background: linear-gradient(to bottom, rgba(13,7,3,.92) 0%, transparent 100%);
+  transform: translateY(0);
+  transition: transform .45s cubic-bezier(.4,0,.2,1), background .3s ease;
+  will-change: transform;
+}
+nav.nav--hidden { transform: translateY(-110%); }
+nav.nav--solid {
+  background: rgba(13,7,3,.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+nav::after {
+  content: ''; position: absolute; bottom: 0; left: 5%; right: 5%;
+  height: .5px; background: var(--border-blush);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem); font-weight: 400; letter-spacing: .5em;
+  color: var(--blush-light); text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: clamp(.6rem, .95vw, .68rem); letter-spacing: .22em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none; transition: color .3s; font-weight: 400;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--blush-light); }
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: clamp(.58rem, .95vw, .64rem); letter-spacing: .2em; text-transform: uppercase;
+  padding: .7% 1.8%; border: .5px solid var(--blush);
+  color: var(--blush); text-decoration: none;
+  transition: all .35s ease; background: transparent; white-space: nowrap; font-weight: 500;
+}
+.nav-cta:hover { background: var(--blush); color: var(--bg-deep); }
+
+/* ══════════════════════════
+   VIDEO HERO
+══════════════════════════ */
+.hero-video {
+  position: relative;
+  width: 100%; height: 100vh;
+  overflow: hidden;
+  display: flex; align-items: center;
+}
+
+.hero-video-fallback {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 80% at 60% 40%, rgba(92,45,14,.55) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 20% 70%, rgba(212,137,106,.15) 0%, transparent 55%),
+    var(--bg-deep);
+  animation: bgShift 8s ease-in-out infinite alternate;
+}
+@keyframes bgShift {
+  0%   { filter: brightness(1); }
+  100% { filter: brightness(1.08); }
+}
+
+.hero-video-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  background:
+    linear-gradient(to right, rgba(13,7,3,.82) 0%, rgba(13,7,3,.55) 50%, rgba(13,7,3,.35) 100%),
+    linear-gradient(to top, rgba(13,7,3,.5) 0%, transparent 50%);
+}
+
+.hero-video-content {
+  position: relative; z-index: 3;
+  padding: 0 6%;
+  max-width: 55%;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .95vw, .6rem); letter-spacing: .35em; text-transform: uppercase;
+  color: var(--blush); margin-bottom: 2.5%;
+  opacity: 0; animation: fadeUp 1s ease .3s forwards;
+}
+.hero-badge::before { content: ''; width: 2rem; height: .5px; background: var(--blush); }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.8rem, 8.5vw, 8rem);
+  font-weight: 400; line-height: .95; letter-spacing: .01em;
+  color: var(--text-cream);
+  opacity: 0; animation: fadeUp 1s ease .5s forwards;
+}
+.hero-title em { font-style: italic; color: var(--blush-light); font-family: var(--font-serif); font-weight: 200; }
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(.72rem, 1.3vw, .88rem); letter-spacing: .05em;
+  color: rgba(250,244,236,.65); margin-top: 2.5%;
+  max-width: 88%; line-height: 2;
+  opacity: 0; animation: fadeUp 1s ease .7s forwards;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 2.5rem; margin-top: 4%;
+  opacity: 0; animation: fadeUp 1s ease .9s forwards;
+}
+
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: clamp(.6rem, 1.1vw, .68rem); letter-spacing: .2em; text-transform: uppercase;
+  padding: 1.1% 3.2%;
+  background: linear-gradient(135deg, var(--blush), var(--brown-glow));
+  color: #fff; text-decoration: none; font-weight: 600;
+  transition: all .4s ease; display: inline-block;
+  box-shadow: 0 4px 28px rgba(212,137,106,.3);
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--blush-light), var(--blush));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 36px rgba(212,137,106,.4);
+}
+
+.btn-ghost {
+  font-family: var(--font-body);
+  font-size: clamp(.6rem, 1.1vw, .68rem); letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(250,244,236,.6); text-decoration: none;
+  display: flex; align-items: center; gap: .8rem; transition: color .3s; font-weight: 400;
+  white-space: nowrap;
+}
+.btn-ghost::after { content: '→'; transition: transform .3s; }
+.btn-ghost:hover { color: var(--text-cream); }
+.btn-ghost:hover::after { transform: translateX(4px); }
+
+.hero-bottom-row {
+  position: absolute; bottom: 4%; left: 5%; right: 5%; z-index: 4;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  opacity: 0; animation: fadeIn 1s ease 1.4s forwards;
+}
+.hero-badges-row { display: flex; gap: 1.5rem; }
+.badge {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: var(--font-body);
+  font-size: clamp(.5rem, .85vw, .56rem); letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(232,180,160,.7); padding: .5% 1%;
+  border: .5px solid rgba(212,137,106,.25);
+  font-weight: 400;
+}
+.badge::before { content: '✦'; color: var(--blush); font-size: .4rem; }
+
+.scroll-hint {
+  display: flex; align-items: center; gap: 1rem;
+  font-family: var(--font-body);
+  font-size: clamp(.46rem, .8vw, .54rem); letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(212,137,106,.5); font-weight: 300;
+}
+.scroll-line {
+  width: 3rem; height: .5px;
+  background: rgba(212,137,106,.35); position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: ''; position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%; background: var(--blush);
+  animation: scanline 2.2s ease-in-out 2s infinite;
+}
+
+/* ══════════════════════════
+   MARQUEE STRIP
+══════════════════════════ */
+.marquee-strip {
+  background: var(--bg-dark);
+  border-top: .5px solid var(--border-blush);
+  border-bottom: .5px solid var(--border-blush);
+  overflow: hidden; padding: 1.4% 0;
+  display: flex;
+}
+.marquee-strip.light {
+  background: var(--blush-pale);
+  border-color: rgba(212,137,106,.35);
+}
+.marquee-track {
+  display: flex; flex-shrink: 0;
+  animation: marquee 28s linear infinite;
+  white-space: nowrap;
+}
+.marquee-strip.reverse .marquee-track { animation: marqueeReverse 28s linear infinite; }
+.marquee-item {
+  font-family: var(--font-body);
+  font-size: clamp(.56rem, 1vw, .68rem); letter-spacing: .3em; text-transform: uppercase;
+  color: var(--text-muted); padding: 0 2.5rem; font-weight: 400;
+  display: flex; align-items: center; gap: 2.5rem;
+}
+.marquee-item .dot { color: var(--blush); font-size: .5rem; }
+.marquee-strip.light .marquee-item { color: var(--cream-muted); }
+.marquee-strip.light .marquee-item .dot { color: var(--brown-warm); }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marqueeReverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* ══════════════════════════
+   STATS STRIP
+══════════════════════════ */
+.stats-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: .5px solid var(--border-blush);
+  border-bottom: .5px solid var(--border-blush);
+  margin: 0 5%;
+  background: linear-gradient(to right, var(--bg-dark), var(--bg-mid), var(--bg-dark));
+}
+.stat-item { padding: 2.8% 3%; position: relative; }
+.stat-item + .stat-item::before {
+  content: ''; position: absolute; left: 0; top: 22%; bottom: 22%;
+  width: .5px; background: var(--border-blush);
+}
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 400;
+  background: linear-gradient(135deg, var(--blush-light), var(--blush));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-body);
+  font-size: clamp(.54rem, .9vw, .62rem); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--text-muted); margin-top: .6%; font-weight: 400;
+}
+
+/* ══════════════════════════
+   SPLIT VIDEO + TEXT
+══════════════════════════ */
+.split-video {
+  display: grid; grid-template-columns: 50% 50%;
+  min-height: 85vh;
+}
+.split-video-panel {
+  position: relative; overflow: hidden;
+}
+.split-video-panel video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+.split-video-panel .split-vid-fallback {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 90% at 40% 60%, rgba(140,74,32,.4) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(212,137,106,.12) 0%, transparent 55%),
+    var(--bg-mid);
+  animation: vidFallback 6s ease-in-out infinite alternate;
+}
+@keyframes vidFallback {
+  0%   { filter: brightness(1); }
+  100% { filter: brightness(1.12) saturate(1.1); }
+}
+.split-vid-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(to right, transparent 0%, rgba(13,7,3,.5) 100%);
+}
+.split-text-panel {
+  background: var(--bg-panel);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8% 6%;
+  border-left: .5px solid var(--border-blush);
+  position: relative; overflow: hidden;
+}
+.split-text-panel::before {
+  content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--blush), transparent);
+  opacity: .4;
+}
+.split-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .9vw, .6rem); letter-spacing: .38em; text-transform: uppercase;
+  color: var(--blush); margin-bottom: 1.8%; font-weight: 500;
+}
+.split-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 400; line-height: 1.1;
+  color: var(--text-cream); margin-bottom: 2%;
+}
+.split-title em { font-style: italic; color: var(--blush-light); font-family: var(--font-serif); font-weight: 200; }
+.split-body {
+  font-family: var(--font-body);
+  font-size: clamp(.72rem, 1.2vw, .85rem); line-height: 2.1; color: var(--text-muted);
+  max-width: 90%; font-weight: 300; letter-spacing: .01em;
+}
+.split-detail {
+  margin-top: 3%;
+  display: flex; gap: 2rem;
+}
+.split-detail-item {
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .9vw, .6rem); letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(139,106,74,.7); font-weight: 400;
+}
+.split-detail-item::before {
+  content: '—'; display: block; color: var(--blush); margin-bottom: .4rem; font-size: .8rem;
+}
+
+/* ══════════════════════════
+   FIRST-IN-INDIA
+══════════════════════════ */
+.first-india {
+  margin: 4% 5%;
+  padding: 4.5% 5%;
+  border: .5px solid var(--border-blush);
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 4%;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(28,14,7,.8), rgba(35,18,9,.95));
+}
+.first-india::before {
+  content: ''; position: absolute; top: -1px; left: 4%;
+  width: 7rem; height: 2px;
+  background: linear-gradient(to right, var(--blush), transparent);
+}
+.first-india::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 100% 50%, rgba(140,74,32,.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.fi-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .9vw, .6rem); letter-spacing: .38em; text-transform: uppercase;
+  color: var(--blush); margin-bottom: 1.2%; font-weight: 500;
+}
+.fi-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 400; line-height: 1.2;
+  color: var(--text-cream);
+}
+.fi-title em { font-style: italic; color: var(--blush-light); font-family: var(--font-serif); font-weight: 200; }
+.fi-desc {
+  font-family: var(--font-body);
+  font-size: clamp(.68rem, 1.1vw, .8rem); line-height: 2; color: var(--text-muted);
+  margin-top: 1.8%; max-width: 88%; font-weight: 300; letter-spacing: .01em;
+}
+.fi-badge {
+  flex-shrink: 0; width: clamp(110px, 13vw, 160px); height: clamp(110px, 13vw, 160px);
+  border-radius: 50%;
+  border: .5px solid rgba(212,137,106,.35);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .2rem;
+  position: relative; z-index: 1;
+  background: radial-gradient(circle, rgba(212,137,106,.06), transparent);
+}
+.fi-badge::after {
+  content: ''; position: absolute; inset: 8%;
+  border-radius: 50%; border: .5px solid rgba(212,137,106,.18);
+}
+.fi-badge-num {
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .85vw, .6rem); letter-spacing: .15em;
+  color: var(--blush); text-transform: uppercase;
+  text-align: center; line-height: 1.9; font-weight: 500;
+}
+
+/* ══════════════════════════
+   FEATURES GRID
+══════════════════════════ */
+.features-dark {
+  margin: 0 5% 1%;
+  display: grid; grid-template-columns: repeat(4, 25%);
+  border: .5px solid var(--border-blush);
+}
+.feature-card-dark {
+  padding: 3.5% 3%;
+  border-right: .5px solid var(--border-blush);
+  transition: background .4s; cursor: default;
+}
+.feature-card-dark:last-child { border-right: none; }
+.feature-card-dark:hover { background: rgba(212,137,106,.04); }
+.feature-icon-line {
+  width: 2rem; height: .5px; background: var(--blush); margin-bottom: 2rem;
+}
+.feature-title-dark {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem); font-weight: 400;
+  color: var(--text-cream); margin-bottom: 1%; line-height: 1.3;
+}
+.feature-text-dark {
+  font-family: var(--font-body);
+  font-size: clamp(.64rem, 1vw, .74rem); line-height: 2; color: var(--text-muted);
+  font-weight: 300; letter-spacing: .01em;
+}
+
+/* ══════════════════════════
+   COLLECTION
+══════════════════════════ */
+.collection-section {
+  background: var(--cream-bg);
+  padding: 7% 5%;
+  position: relative; overflow: hidden;
+}
+.collection-section::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212,137,106,.45), transparent);
+}
+.collection-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .9vw, .6rem); letter-spacing: .38em; text-transform: uppercase;
+  color: var(--brown-warm); margin-bottom: 1.2%; text-align: center; font-weight: 500;
+}
+.collection-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem); font-weight: 400;
+  color: var(--cream-text); text-align: center; line-height: 1.1;
+  margin-bottom: 1.2%;
+}
+.collection-title em { font-style: italic; color: var(--brown-warm); font-family: var(--font-serif); font-weight: 200; }
+.collection-sub {
+  font-family: var(--font-body);
+  font-size: clamp(.68rem, 1.15vw, .8rem); letter-spacing: .03em;
+  color: var(--cream-muted); text-align: center;
+  max-width: 50%; margin: 0 auto 3%;
+  line-height: 2; font-weight: 300;
+}
+.product-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+  margin-top: 2%;
+}
+.product-card {
+  background: var(--cream-card); padding: 3.5% 2.5% 2.5%;
+  position: relative; overflow: hidden;
+  cursor: default; transition: transform .4s ease, box-shadow .4s ease;
+  border: .5px solid rgba(212,137,106,.18);
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 56px rgba(140,74,32,.14);
+}
+.product-card::before {
+  content: ''; position: absolute; top: 0; left: 5%; right: 5%;
+  height: 1px; background: linear-gradient(to right, transparent, rgba(212,137,106,.55), transparent);
+}
+.product-num {
+  font-family: var(--font-serif);
+  font-size: clamp(.55rem, .9vw, .65rem); letter-spacing: .3em;
+  color: rgba(212,137,106,.55); margin-bottom: 2.5%;
+  font-style: italic;
+}
+.product-visual {
+  height: 15vw; min-height: 120px; max-height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 2%;
+}
+.product-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.8vw, 1.7rem); font-weight: 400; color: var(--cream-text);
+  margin-bottom: .6%; line-height: 1.15;
+}
+.product-desc {
+  font-family: var(--font-body);
+  font-size: clamp(.64rem, 1vw, .74rem); line-height: 1.95; color: var(--cream-muted);
+  font-weight: 300; margin-bottom: 1.8%;
+}
+.product-price {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.2rem); color: var(--brown-warm);
+  letter-spacing: .05em; font-weight: 300;
+}
+.product-tag {
+  display: inline-block; font-family: var(--font-body);
+  font-size: clamp(.48rem, .82vw, .55rem); letter-spacing: .2em;
+  text-transform: uppercase; color: var(--brown-warm);
+  border: .5px solid rgba(140,74,32,.35); padding: .3% .7%;
+  margin-bottom: .8%; font-weight: 500;
+}
+
+/* ══════════════════════════
+   LAUNCH SECTION
+══════════════════════════ */
+.launch {
+  background: var(--bg-deep);
+  padding: 7% 5%;
+  text-align: center; position: relative; overflow: hidden;
+  border-top: .5px solid var(--border-blush);
+}
+.launch::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(140,74,32,.3) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(212,137,106,.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.launch-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .9vw, .6rem); letter-spacing: .4em; text-transform: uppercase;
+  color: var(--blush); margin-bottom: 2%; position: relative; font-weight: 500;
+}
+.launch-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.5vw, 6rem); font-weight: 400;
+  line-height: 1.05; color: var(--text-cream);
+  margin-bottom: 1.5%; position: relative;
+}
+.launch-title em { font-style: italic; color: var(--blush-light); font-family: var(--font-serif); font-weight: 200; }
+.launch-sub {
+  font-family: var(--font-body);
+  font-size: clamp(.68rem, 1.15vw, .82rem); color: var(--text-muted);
+  margin-bottom: 3%; position: relative; font-weight: 300; line-height: 1.9;
+}
+.email-form {
+  display: inline-flex;
+  border: .5px solid rgba(212,137,106,.4);
+  position: relative; z-index: 1;
+  box-shadow: 0 0 40px rgba(212,137,106,.08);
+}
+.email-input {
+  background: rgba(255,255,255,.03); border: none; outline: none;
+  padding: 1.2% 2.5%;
+  font-family: var(--font-body); font-size: clamp(.65rem, 1vw, .75rem);
+  color: var(--text-cream); width: 22vw; min-width: 200px; font-weight: 300;
+}
+.email-input::placeholder { color: rgba(139,106,74,.5); }
+.email-btn {
+  background: linear-gradient(135deg, var(--blush), var(--brown-glow));
+  color: #fff; border: none; padding: 1.2% 2.5%;
+  font-family: var(--font-body); font-size: clamp(.58rem, 1vw, .66rem);
+  letter-spacing: .22em; text-transform: uppercase; font-weight: 600;
+  cursor: pointer; transition: all .3s;
+}
+.email-btn:hover {
+  background: linear-gradient(135deg, var(--blush-light), var(--blush));
+}
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+footer {
+  border-top: .5px solid var(--border-blush);
+  padding: 2.8% 5%;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--bg-dark);
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem); font-weight: 400;
+  letter-spacing: .5em; color: var(--text-muted);
+}
+.footer-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .9vw, .6rem); letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(139,106,74,.5); margin-top: .5%; font-weight: 300;
+}
+.social-links { display: flex; gap: 2.2rem; list-style: none; }
+.social-links a {
+  font-family: var(--font-body);
+  font-size: clamp(.52rem, .9vw, .6rem); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none; transition: color .3s; font-weight: 400;
+}
+.social-links a:hover { color: var(--blush); }
+
+/* ══════════════════════════
+   ANIMATIONS
+══════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scanline {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ══════════════════════════
+   TABLET
+══════════════════════════ */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .hero-video-content { max-width: 70%; }
+  .split-video { grid-template-columns: 45% 55%; }
+  .features-dark { grid-template-columns: repeat(2, 50%); }
+  .feature-card-dark:nth-child(2) { border-right: none; }
+  .feature-card-dark:nth-child(1),
+  .feature-card-dark:nth-child(2) { border-bottom: .5px solid var(--border-blush); }
+  .feature-card-dark:nth-child(3),
+  .feature-card-dark:nth-child(4) { border-bottom: none; }
+  .feature-card-dark:nth-child(4) { border-right: none; }
+  .collection-sub { max-width: 70%; }
+}
+
+/* ══════════════════════════
+   MOBILE
+══════════════════════════ */
+@media (max-width: 768px) {
+  nav { padding: 3.5% 5%; background: rgba(13,7,3,.97); backdrop-filter: blur(12px); }
+  nav::after { left: 5%; right: 5%; }
+  .nav-logo { font-size: clamp(1.5rem, 6vw, 1.8rem); }
+  .nav-links { display: none; }
+  .nav-cta { padding: 1.5% 4%; font-size: clamp(.58rem, 2.5vw, .64rem); }
+
+  .hero-video { height: 100svh; }
+  .hero-video-content { max-width: 100%; padding: 0 6%; text-align: center; }
+  .hero-title { font-size: clamp(3rem, 13vw, 5rem); }
+  .hero-subtitle { font-size: clamp(.7rem, 3vw, .8rem); max-width: 100%; margin: 4% auto 0; }
+  .hero-actions {
+    justify-content: center; flex-direction: column;
+    gap: 3%; margin-top: 7%; align-items: center;
+  }
+  .btn-primary { width: 78%; text-align: center; padding: 4% 5%; font-size: clamp(.62rem, 3vw, .7rem); }
+  .btn-ghost { justify-content: center; }
+  .hero-bottom-row { flex-direction: column; gap: 2%; align-items: center; bottom: 3%; }
+  .hero-badges-row { justify-content: center; flex-wrap: wrap; gap: 1.5%; }
+  .badge { padding: 1.5% 2.5%; }
+  .scroll-hint { display: none; }
+
+  .stats-strip { grid-template-columns: 100%; margin: 0; }
+  .stat-item { padding: 4.5% 6%; border-bottom: .5px solid var(--border-blush); }
+  .stat-item + .stat-item::before { display: none; }
+  .stat-item:last-child { border-bottom: none; }
+
+  .split-video {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .split-video-panel {
+    height: 52vw;
+    min-height: 260px;
+  }
+
+  .split-text-panel {
+    padding: 12% 8%;
+    text-align: left;
+  }
+
+  .split-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .split-title {
+    font-size: clamp(2.2rem, 9vw, 3rem);
+    line-height: 1.05;
+    margin-bottom: 18px;
+  }
+
+  .split-body {
+    max-width: 100%;
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .split-detail {
+    margin-top: 28px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .split-detail-item {
+    border: 1px solid rgba(212,137,106,.25);
+    padding: 8px 12px;
+    font-size: 0.65rem;
+  }
+
+  .split-detail-item::before {
+    display: none;
+  }
+}
+
+  .first-india { margin: 5% 5%; padding: 6% 5%; grid-template-columns: 100%; gap: 5%; }
+  .fi-title { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+  .fi-desc { max-width: 100%; }
+  .fi-badge { margin: 0 auto; width: 26vw; height: 26vw; min-width: 90px; min-height: 90px; }
+
+  .features-dark {
+    margin: 0 5% 1%;
+    grid-template-columns: repeat(2, 50%);
+  }
+  .feature-card-dark {
+    padding: 6.5% 4.5%;
+    border-right: .5px solid var(--border-blush);
+    border-bottom: .5px solid var(--border-blush);
+  }
+  .feature-card-dark:nth-child(2n) { border-right: none; }
+  .feature-card-dark:nth-last-child(-n+2) { border-bottom: none; }
+
+  .collection-section { padding: 11% 5%; }
+  .collection-title { font-size: clamp(2rem, 7.5vw, 2.6rem); }
+  .collection-sub { font-size: clamp(.66rem, 2.6vw, .76rem); max-width: 90%; }
+  .product-grid { grid-template-columns: 100%; gap: 1px; }
+  .product-card { padding: 7% 6% 5%; }
+  .product-visual { height: 36vw; min-height: 120px; max-height: 200px; }
+
+  .launch { padding: 13% 5%; }
+  .launch-title { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+  .email-form { flex-direction: column; width: 86%; }
+  .email-input { width: 100%; text-align: center; padding: 4.5% 5%; border-bottom: .5px solid rgba(212,137,106,.2); min-width: unset; }
+  .email-btn { width: 100%; padding: 4.5% 5%; }
+
+  footer { flex-direction: column; gap: 4%; text-align: center; padding: 7% 5%; }
+  .social-links { justify-content: center; }
+
+
+@media (max-width: 420px) {
+  .hero-title { font-size: clamp(2.6rem, 13vw, 3.2rem); }
+  .features-dark { grid-template-columns: 100%; }
+  .feature-card-dark { border-right: none !important; border-bottom: .5px solid var(--border-blush) !important; }
+  .feature-card-dark:last-child { border-bottom: none !important; }
+  .btn-primary { width: 90%; }
+  .email-form { width: 95%; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── NAV ── -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">BLND</a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#">Our Story</a></li>
+    <li><a href="#">Stockists</a></li>
+  </ul>
+  <a href="#notify" class="nav-cta">Join the Waitlist</a>
+</nav>
+
+<!-- ══════════════════════════
+     VIDEO HERO
+══════════════════════════ -->
+<section class="hero-video">
+  <!-- Animated gradient fallback shown behind the video -->
+  <div class="hero-video-fallback"></div>
+  <!-- Hero video — sits above fallback, below overlay -->
+  <video class="hero-video-bg" autoplay muted loop playsinline preload="auto"
+    src="Video Project 13.mp4"
+    type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-video-content">
+    <div class="hero-badge">Made for the girl who loves her glow</div>
+    <h1 class="hero-title">Your brush.<br>Your ritual.<br><em>Your finish.</em></h1>
+    <p class="hero-subtitle">Blending shouldn't be complicated. BLND gives you two tools in one — designed for real girls, real routines, real results.</p>
+    <div class="hero-actions">
+      <a href="#notify" class="btn-primary">Shop the Collection</a>
+      <a href="#collection" class="btn-ghost">See what's inside</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom-row">
+    <div class="hero-badges-row">
+      <span class="badge">Vegan</span>
+      <span class="badge">Cruelty-Free</span>
+      <span class="badge">India's First</span>
+      <span class="badge">Premium Fibres</span>
+    </div>
+    <div class="scroll-hint"><div class="scroll-line"></div>Discover the ritual</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     MARQUEE STRIP 1
+══════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee1">
+    <span class="marquee-item">Blend Like a Pro <span class="dot">✦</span></span>
+    <span class="marquee-item">India's First Dual-Sided Brush <span class="dot">✦</span></span>
+    <span class="marquee-item">100% Vegan &amp; Cruelty-Free <span class="dot">✦</span></span>
+    <span class="marquee-item">Two Sides, One You <span class="dot">✦</span></span>
+    <span class="marquee-item">Sculpt · Diffuse · Repeat <span class="dot">✦</span></span>
+    <span class="marquee-item">Made for Every Makeup Girl <span class="dot">✦</span></span>
+    <span class="marquee-item">Blend Like a Pro <span class="dot">✦</span></span>
+    <span class="marquee-item">India's First Dual-Sided Brush <span class="dot">✦</span></span>
+    <span class="marquee-item">100% Vegan &amp; Cruelty-Free <span class="dot">✦</span></span>
+    <span class="marquee-item">Two Sides, One You <span class="dot">✦</span></span>
+    <span class="marquee-item">Sculpt · Diffuse · Repeat <span class="dot">✦</span></span>
+    <span class="marquee-item">Made for Every Makeup Girl <span class="dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-number">01</div>
+    <div class="stat-label">India's First Dual-Sided Brush</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Vegan &amp; Cruelty-Free</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">2×</div>
+    <div class="stat-label">The Power. Half the Kit.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     SPLIT: VIDEO + TEXT
+══════════════════════════ -->
+<div class="split-video" id="collection">
+  <div class="split-video-panel">
+    <!-- Animated gradient fallback shown behind the video -->
+    <div class="split-vid-fallback"></div>
+    <!-- Split video — sits above fallback, below overlay -->
+    <video autoplay muted loop playsinline preload="auto"
+      src="Makeupdemo.mp4"
+      type="video/mp4">
+    </video>
+    <div class="split-vid-overlay"></div>
+  </div>
+
+  <div class="split-text-panel">
+    <div class="split-eyebrow">A First for India</div>
+    <h2 class="split-title">One brush<br>that <em>gets</em><br>you.</h2>
+    <p class="split-body">
+      Every girl deserves tools that match her pace. BLND is India's first dual-sided makeup brush — sculpt with one end, diffuse with the other. Less clutter on your vanity. More magic on your face.
+    </p>
+    <div class="split-detail">
+      <div class="split-detail-item">Sculpt</div>
+      <div class="split-detail-item">Diffuse</div>
+      <div class="split-detail-item">Blend</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     MARQUEE STRIP 2 (light, reversed)
+══════════════════════════ -->
+<div class="marquee-strip light reverse">
+  <div class="marquee-track" id="marquee2">
+    <span class="marquee-item">Your Vanity Deserves Better <span class="dot">✦</span></span>
+    <span class="marquee-item">Minimal Luxury <span class="dot">✦</span></span>
+    <span class="marquee-item">Good Skin Starts with Good Tools <span class="dot">✦</span></span>
+    <span class="marquee-item">Soft on Skin · Fierce in Finish <span class="dot">✦</span></span>
+    <span class="marquee-item">The Ritual Is the Product <span class="dot">✦</span></span>
+    <span class="marquee-item">Premium Synthetic Fibres <span class="dot">✦</span></span>
+    <span class="marquee-item">Your Vanity Deserves Better <span class="dot">✦</span></span>
+    <span class="marquee-item">Minimal Luxury <span class="dot">✦</span></span>
+    <span class="marquee-item">Good Skin Starts with Good Tools <span class="dot">✦</span></span>
+    <span class="marquee-item">Soft on Skin · Fierce in Finish <span class="dot">✦</span></span>
+    <span class="marquee-item">The Ritual Is the Product <span class="dot">✦</span></span>
+    <span class="marquee-item">Premium Synthetic Fibres <span class="dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ── FIRST IN INDIA ── -->
+<section class="first-india">
+  <div>
+    <div class="fi-eyebrow">Why BLND Is Different</div>
+    <h2 class="fi-title">Two intentions.<br><em>One tool.</em></h2>
+    <p class="fi-desc">No more switching brushes mid-routine. No more buying five tools when one will do. BLND brings together precision sculpting and seamless diffusing in a single, beautifully weighted brush — minimal in design, maximal in feeling. Because your morning routine should feel like self-care, not a chore.</p>
+  </div>
+  <div class="fi-badge">
+    <div class="fi-badge-num">FIRST<br>IN<br>INDIA<br>✦<br>DUAL<br>SIDED</div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-dark">
+  <div class="feature-card-dark">
+    <div class="feature-icon-line"></div>
+    <div class="feature-title-dark">Dual-Sided Magic</div>
+    <p class="feature-text-dark">Two bristle heads in one handle — because your kit should work as hard as you do, without taking up your whole bathroom shelf.</p>
+  </div>
+  <div class="feature-card-dark">
+    <div class="feature-icon-line"></div>
+    <div class="feature-title-dark">Feels Like a Cloud</div>
+    <p class="feature-text-dark">Premium vegan fibres that are ultra-soft on skin. No tugging, no shedding — just the kind of application that makes you pause and say "wow."</p>
+  </div>
+  <div class="feature-card-dark">
+    <div class="feature-icon-line"></div>
+    <div class="feature-title-dark">Designed to Love</div>
+    <p class="feature-text-dark">A weighted handle that sits perfectly in your grip. When a brush feels this good to hold, your whole routine shifts. It becomes a ritual.</p>
+  </div>
+  <div class="feature-card-dark">
+    <div class="feature-icon-line"></div>
+    <div class="feature-title-dark">For You, Always</div>
+    <p class="feature-text-dark">Whether you're a pro MUA or learning as you go, BLND meets you exactly where you are. Pro quality. Everyday confidence.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     COLLECTION SECTION
+══════════════════════════ -->
+<section class="collection-section" id="products">
+  <div class="collection-eyebrow">The BLND Collection</div>
+  <h2 class="collection-title">Made for <em>Every Ritual</em></h2>
+  <p class="collection-sub">Each brush is built with one question in mind: how does this make her feel? Premium synthetic fibres. Weighted handles. Finishes you'll be obsessed with.</p>
+
+  <div class="product-grid">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-num">01 / 03</div>
+      <div class="product-visual">
+        <svg viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="80" height="130">
+          <defs>
+            <linearGradient id="pb1h" x1="55" y1="60" x2="65" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7A4A28"/>
+              <stop offset="100%" stop-color="#3A1A08"/>
+            </linearGradient>
+            <linearGradient id="pb1b" x1="55" y1="5" x2="65" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C8906A"/>
+              <stop offset="100%" stop-color="#7A4A28"/>
+            </linearGradient>
+            <linearGradient id="pb1f" x1="50" y1="60" x2="70" y2="80" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D4AB55"/>
+              <stop offset="100%" stop-color="#8B6A2A"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="38" rx="18" ry="35" fill="url(#pb1b)" opacity=".92"/>
+          <rect x="53" y="73" width="14" height="10" rx="2" fill="url(#pb1f)"/>
+          <rect x="54" y="83" width="12" height="85" rx="3" fill="url(#pb1h)"/>
+          <ellipse cx="60" cy="38" rx="14" ry="30" fill="none" stroke="rgba(200,144,106,.15)" stroke-width=".5"/>
+        </svg>
+      </div>
+      <div class="product-tag">Signature</div>
+      <div class="product-name">The Sculptor</div>
+      <p class="product-desc">Dense and tapered for the contour of your dreams. The one brush that makes you feel like you actually know what you're doing.</p>
+      <div class="product-price">₹ 1,299</div>
+    </div>
+
+    <!-- Product 2 — hero -->
+    <div class="product-card" style="background: linear-gradient(160deg, #F0E8D8, #EDE0C8); border-color: rgba(212,137,106,.3);">
+      <div class="product-num" style="color: rgba(140,74,32,.5);">02 / 03</div>
+      <div style="position:absolute;top:0;left:50%;transform:translateX(-50%); font-family:'Nunito',sans-serif; font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:#fff;background:var(--blush);padding:.3rem .9rem;font-weight:600;">BESTSELLER</div>
+      <div class="product-visual" style="margin-top:1rem;">
+        <svg viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg" width="80" height="150">
+          <defs>
+            <linearGradient id="pb2h" x1="55" y1="70" x2="65" y2="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6B3A1C"/>
+              <stop offset="100%" stop-color="#2A1008"/>
+            </linearGradient>
+            <linearGradient id="pb2bt" x1="55" y1="5" x2="65" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D4906A"/>
+              <stop offset="100%" stop-color="#7A3E18"/>
+            </linearGradient>
+            <linearGradient id="pb2bb" x1="55" y1="140" x2="65" y2="195" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5A2E10"/>
+              <stop offset="100%" stop-color="#C07848" stop-opacity=".85"/>
+            </linearGradient>
+            <linearGradient id="pb2f" x1="50" y1="65" x2="70" y2="85" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D4AB55"/>
+              <stop offset="100%" stop-color="#8B6A2A"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="35" rx="16" ry="32" fill="url(#pb2bt)" opacity=".93"/>
+          <rect x="52" y="67" width="16" height="9" rx="2" fill="url(#pb2f)"/>
+          <rect x="54" y="76" width="12" height="60" rx="3" fill="url(#pb2h)"/>
+          <rect x="52" y="136" width="16" height="9" rx="2" fill="url(#pb2f)"/>
+          <ellipse cx="60" cy="168" rx="14" ry="28" fill="url(#pb2bb)" opacity=".92"/>
+        </svg>
+      </div>
+      <div class="product-tag" style="color:var(--brown-warm);border-color:rgba(140,74,32,.45);">Signature · Dual</div>
+      <div class="product-name" style="color:var(--cream-text);">The BLND Dual</div>
+      <p class="product-desc" style="color:var(--cream-muted);">Both ends. Every finish. This is the one. India's first dual-sided brush — sculpt on one side, diffuse on the other. Your new ride-or-die.</p>
+      <div class="product-price" style="color:var(--brown-warm);">₹ 1,899</div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-num">03 / 03</div>
+      <div class="product-visual">
+        <svg viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="80" height="130">
+          <defs>
+            <linearGradient id="pb3h" x1="55" y1="55" x2="65" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8C4A20"/>
+              <stop offset="100%" stop-color="#3A1A08"/>
+            </linearGradient>
+            <linearGradient id="pb3b" x1="45" y1="5" x2="75" y2="55" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D4906A"/>
+              <stop offset="100%" stop-color="#8C4A20"/>
+            </linearGradient>
+            <linearGradient id="pb3f" x1="50" y1="55" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D4AB55"/>
+              <stop offset="100%" stop-color="#8B6A2A"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 58 C44 50 30 30 36 8 C42 -2 55 5 60 14 C65 5 78 -2 84 8 C90 30 76 50 60 58Z" fill="url(#pb3b)" opacity=".9"/>
+          <rect x="53" y="60" width="14" height="9" rx="2" fill="url(#pb3f)"/>
+          <rect x="54" y="69" width="12" height="100" rx="3" fill="url(#pb3h)"/>
+        </svg>
+      </div>
+      <div class="product-tag">Diffuser</div>
+      <div class="product-name">The Diffuser</div>
+      <p class="product-desc">Fan-shaped and feather-light. Sweep on luminosity, dust away the excess — and wake up to the kind of skin that makes people ask if you've been somewhere nice.</p>
+      <div class="product-price">₹ 1,199</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     MARQUEE STRIP 3
+══════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee3">
+    <span class="marquee-item">Launching in 30 Days <span class="dot">✦</span></span>
+    <span class="marquee-item">Be First on the List <span class="dot">✦</span></span>
+    <span class="marquee-item">Available on Instagram · Amazon India · BLND.in <span class="dot">✦</span></span>
+    <span class="marquee-item">Your Glow-Up Starts Here <span class="dot">✦</span></span>
+    <span class="marquee-item">Join the Waitlist Today <span class="dot">✦</span></span>
+    <span class="marquee-item">Launching in 30 Days <span class="dot">✦</span></span>
+    <span class="marquee-item">Be First on the List <span class="dot">✦</span></span>
+    <span class="marquee-item">Available on Instagram · Amazon India · BLND.in <span class="dot">✦</span></span>
+    <span class="marquee-item">Your Glow-Up Starts Here <span class="dot">✦</span></span>
+    <span class="marquee-item">Join the Waitlist Today <span class="dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ── LAUNCH ── -->
+<section class="launch" id="notify">
+  <div class="launch-eyebrow">Dropping in 30 Days</div>
+  <h2 class="launch-title">Your glow-up<br>starts <em>here.</em></h2>
+  <p class="launch-sub">Get early access, launch-day deals, and a reminder the moment we go live.<br>Your vanity will thank you.</p>
+  <div class="email-form">
+    <input class="email-input" type="email" placeholder="Enter your email address">
+    <button class="email-btn">Notify Me</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <div class="footer-logo">BLND</div>
+    <div class="footer-tagline">Made for the girl who knows what she wants.</div>
+  </div>
+  <ul class="social-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Amazon</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+// ── Custom cursor ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.13; ry+=(my-ry)*.13;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,input').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='13px'; cursor.style.height='13px';
+    ring.style.width='48px'; ring.style.height='48px'; ring.style.opacity='.35';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='7px'; cursor.style.height='7px';
+    ring.style.width='30px'; ring.style.height='30px'; ring.style.opacity='1';
+  });
+});
+
+// ── Hide nav on scroll ──
+const nav = document.getElementById('mainNav');
+let lastScrollY = 0, ticking = false;
+const HIDE_THRESHOLD = 90;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      const currentY = window.scrollY;
+      if (currentY > HIDE_THRESHOLD) {
+        nav.classList.toggle('nav--hidden', currentY > lastScrollY);
+        if (currentY <= lastScrollY) nav.classList.add('nav--solid');
+      } else {
+        nav.classList.remove('nav--hidden');
+        nav.classList.remove('nav--solid');
+      }
+      lastScrollY = currentY;
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+// ── Scroll reveal ──
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:.08});
+document.querySelectorAll('.feature-card-dark,.stat-item,.product-card,.fi-badge,.split-text-panel').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity .75s ease, transform .75s ease';
+  io.observe(el);
+});
+
+// ── Force video play (handles autoplay policy) ──
+document.querySelectorAll('video').forEach(vid => {
+  vid.muted = true;
+  const playPromise = vid.play();
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      // Autoplay blocked — fallback gradient already visible
+    });
+  }
+});
+</script>
+</body>
+</html>
